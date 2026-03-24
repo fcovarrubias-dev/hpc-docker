@@ -1,0 +1,48 @@
+services:
+
+  controller:
+    image: slurm-docker-base
+    container_name: controller
+    hostname: controller
+    volumes:
+      - ./slurm.conf:/etc/slurm/slurm.conf
+      - ../../workloads:/workloads
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - hpc-net
+
+  node1:
+    image: slurm-docker-base
+    container_name: node1
+    hostname: node1
+    volumes:
+      - ./slurm.conf:/etc/slurm/slurm.conf
+      - ../../workloads:/workloads
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - hpc-net
+
+  node2:
+    image: slurm-docker-base
+    container_name: node2
+    hostname: node2
+    volumes:
+      - ./slurm.conf:/etc/slurm/slurm.conf
+      - ../../workloads:/workloads
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - hpc-net
+
+  node3:
+    image: slurm-docker-base
+    container_name: node3
+    hostname: node3
+    volumes:
+      - ./slurm.conf:/etc/slurm/slurm.conf
+      - ../../workloads:/workloads
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - hpc-net
+
+networks:
+  hpc-net:
